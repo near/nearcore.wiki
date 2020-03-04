@@ -37,7 +37,7 @@ For the most basic example of using this infrastructure see `produce_two_blocks`
 1. The callback (`Box::new(move |msg, _ctx, _| { ...`) is what is executed whenever the client sends a message. The return value of the callback is sent back to the client, which allows testing relatively complex scenarios. The tests generally expect a particular message to occur, in this case the tests expects two blocks to be produced. `System::current().stop();` is the way to stop the test and mark it as passed.
 2. `near_network::test_utils::wait_or_panic(5000);` is how the timeout for the test is set (in milliseconds).
 
-For an example of a test that launches multiple nodes, see `test_catchup_receipts_sync_common` in [tests/catching_up.rs](https://github.com/nearprotocol/nearcore/blob/master/chain/client/tests/catching_up.rs).
+For an example of a test that launches multiple nodes, see `chunks_produced_and_distributed_common` in [tests/catching_up.rs](https://github.com/nearprotocol/nearcore/blob/master/chain/client/tests/chunks_management.rs).
 
 ## Runtime
 
