@@ -33,7 +33,7 @@ The local tests by default expect the binary to be in the default location for a
 cargo build -p near --features=adversarial
 ```
 
-The feature is called `adversarial` to highlight that many functions it enables, outside of tests, would constitute a malicious behavior. The node compiled with such a flag prints a noticeable warning on start.
+The feature is called `adversarial` to highlight that many functions it enables, outside of tests, would constitute a malicious behavior. The node compiled with such a flag will not start unless an environment variable `ADVERSARY_CONSENT=1` is set and prints a noticeable warning when starts, thus minimizing the chance that an honest participant accidentally launches a node compiled with such functionality.
 
 You can change the way the tests run (locally or using Google Cloud), and where the local tests look for binary by supplying a config file. For example, if you want to run tests against a release build, you can create a file with the following config:
 
