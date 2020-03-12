@@ -82,7 +82,7 @@ import sys
 sys.path.append('lib')
 from cluster import connect_to_mocknet
 
-nodes = connect_to_mocknet(None)
+nodes, accounts = connect_to_mocknet(None)
 ```
 
 The only parameter is a config, with `None` meaning to use the config from the environment variable. The config should have the following format:
