@@ -90,15 +90,17 @@ The only parameter is a config, with `None` meaning to use the config from the e
 ```
 {
     "nodes": [
-        {"ip": "(some_ip)", "port": 3030, "account_name": "alex.near", "account_key": "(key)"},
-        {"ip": "(some_ip)", "port": 3030, "account_name": "alex.near", "account_key": "(key)"},
+        {"ip": "(some_ip)", "port": 3030},
+        {"ip": "(some_ip)", "port": 3030},
         {"ip": "(some_ip)", "port": 3030},
         {"ip": "(some_ip)", "port": 3030}
+    ],
+    "accounts": [
+        {"account_id": "node1", "pk": "ed25519:<public key>"},
+        {"account_id": "node2", "pk": "ed25519:<public key>"}
     ]
 }
 ```
-
-Where each node needs to have (ip, port), and optionally the account name and the associated key to submit transactions.
 
 ## Manipulating nodes
 
