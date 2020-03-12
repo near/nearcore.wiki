@@ -96,8 +96,8 @@ The only parameter is a config, with `None` meaning to use the config from the e
         {"ip": "(some_ip)", "port": 3030}
     ],
     "accounts": [
-        {"account_id": "node1", "pk": "ed25519:<public key>"},
-        {"account_id": "node2", "pk": "ed25519:<public key>"}
+        {"account_id": "node1", "pk": "ed25519:<public key>", "sk": "edd25519:<secret key>"},
+        {"account_id": "node2", "pk": "ed25519:<public key>", "sk": "edd25519:<secret key>"}
     ]
 }
 ```
