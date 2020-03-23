@@ -137,6 +137,39 @@ For the most popular calls there are convenience functions:
 
 See all the methods in `{nearcore}/pytest/lib/cluster.rs` after the definition of the `json_rpc` method.
 
+### Signing and sending transactions
+
+There are two ways to send a transaction. A synchronous way (`send_tx_and_wait`) sends a tx and blocks the test execution until either the TX is finished, or the timeout is hit. An asynchronous way (`send_tx` + `get_tx`) sends a TX and then verifies its result later. Here's an end-to-end example of sending a transaction:
+
+```
+# the tx needs to include one of the recent hashes
+last_block_hash = nodes[0].get_status()['sync_info']['latest_block_hash']
+last_block_hash_decoded = base58.b58decode(last_block_hash.encode('utf8'))
+
+# sign the actual transaction
+# `fr` and `to` in this case are instances of class `Key`.
+# In mocknet tests the list `Key`s for all the accounts are returned by `connect_to_mocknet`
+# In regular tests each node is associated with a single account, and its key is stored in the
+# `signer_key` field (e.g. `nodes[0].signer_key`)
+# `15` in the example below is the nonce. Nonces needs to increase for consecutive transactions
+# for the same sender account.
+tx = sign_payment_tx(fr, to.account_id, 100, 15, last_block_hash_decoded)
+
+# Sending the transaction synchronously. `10` is the timeout in seconds. If after 10 seconds the
+# outcome is not ready, throws an exception
+if want_sync:
+    outcome = nodes[0].send_tx_and_wait(tx, 10)
+
+# Sending the transaction asynchronously.
+if want_async:
+    tx_hash = nodes[from_ordinal % len(nodes)].send_tx(tx)['result']
+
+    # and then sometime later fetch the result...
+    resp = nodes[0].get_tx(tx_hash, to.account_id, timeout=1)
+    # and see if the tx has finished
+    finished = 'result' in resp and 'receipts_outcome' in resp['result'] and len(resp['result']['receipts_outcome']) > 0
+```
+
 See [rpc_tx_forwarding.py](https://github.com/nearprotocol/nearcore/blob/master/pytest/tests/sanity/rpc_tx_forwarding.py) for an example of signing and submitting a transaction.
 
 ## Adversarial behavior
