@@ -55,6 +55,8 @@ For example, see tests for doomslug [here](https://github.com/nearprotocol/nearc
 
 ## Python tests
 
+See [this page](https://github.com/nearprotocol/nearcore/wiki/Writing-integration-tests-for-nearcore) for a detailed coverage of how to write a python test.
+
 We have a python library that allows one to create and run python tests.
 
 To run python tests, from the `nearcore` repo the first time do the following:
