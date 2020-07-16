@@ -10,8 +10,8 @@ The infrastructure is located in `{nearcore}/pytest/lib` and the tests themselve
 
 ```
 cd pytest
-virtualenv . --python=python3
-. bin/activate
+virtualenv .env --python=python3
+. .env/bin/activate
 pip install -r requirements.txt
 ```
 
@@ -19,7 +19,7 @@ The tests are expected to be ran from the `pytest` dir itself. For example, once
 
 ```
 cd pytest
-. ./bin/activate
+. .env/bin/activate
 python tests/sanity/block_production.py
 ```
 
