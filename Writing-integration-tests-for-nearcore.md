@@ -11,7 +11,7 @@ The infrastructure is located in `{nearcore}/pytest/lib` and the tests themselve
 ```
 cd pytest
 virtualenv . --python=python3
-. .env/bin/activate
+. bin/activate
 pip install -r requirements.txt
 ```
 
