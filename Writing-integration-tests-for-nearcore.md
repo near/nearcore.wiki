@@ -19,7 +19,7 @@ The tests are expected to be ran from the `pytest` dir itself. For example, once
 
 ```
 cd pytest
-. .env/bin/activate
+. ./bin/activate
 python tests/sanity/block_production.py
 ```
 
