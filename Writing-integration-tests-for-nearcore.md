@@ -30,7 +30,7 @@ will run the most basic tests that spins up a small cluster locally and waits un
 The local tests by default expect the binary to be in the default location for a debug build (`{nearcore}/target/debug`). Some tests might also expect test-specific features guarded by a feature-flag to be available. To compile the binary with such features run
 
 ```
-cargo build -p near --features=adversarial
+cargo build -p neard --features=adversarial
 ```
 
 The feature is called `adversarial` to highlight that many functions it enables, outside of tests, would constitute a malicious behavior. The node compiled with such a flag will not start unless an environment variable `ADVERSARY_CONSENT=1` is set and prints a noticeable warning when starts, thus minimizing the chance that an honest participant accidentally launches a node compiled with such functionality.
