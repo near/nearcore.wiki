@@ -5,8 +5,7 @@ Such tests are written in python and not in Rust (in which the nearcore itself, 
 Nearcore itself has several features guarded by a [feature-flag](https://doc.rust-lang.org/1.29.0/book/first-edition/conditional-compilation.html) that allow the python tests to invoke behaviors otherwise impossible to be exercised by an honest actor.
 
 # Basics
-
-The infrastructure is located in `{nearcore}/pytest/lib` and the tests themselves in subdirs of `{nearcore}/pytest/tests`. To prepare local machine to run the tests you'd need python3, and have several dependencies installed, for which we recommend using virtualenv:
+The infrastructure is located in `{nearcore}/pytest/lib` and the tests themselves in subdirs of `{nearcore}/pytest/tests`. To prepare local machine to run the tests you'd need python3 (python 3.7), and have several dependencies installed, for which we recommend using virtualenv:
 
 ```
 cd pytest
