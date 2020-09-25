@@ -181,7 +181,7 @@ It's an advanced feature, a more thorough documentation is a TODO. Most of the t
 
 We have a library that allows running a proxy in front of each node that would intercept all the messages between nodes, deserialize them in python and run a handler on each one. The handler can then either let the message pass (`return True`), drop it (`return False`) or replace it (`return <new message>`).
 
-This technique can be used to both interfere with the network (by dropping or replacing messages), and to inspect messages that flow through the network without interfering with it.
+This technique can be used to both interfere with the network (by dropping or replacing messages), and to inspect messages that flow through the network without interfering with it. For the latter note that the handler for each node runs in a separate `Process`, and thus you need to use `multiprocessing` primitives if you want the handlers to exchange information with the main test process, or between each other.
 
 See the tests `tests/sanity/proxy_*.py` for examples.
 
