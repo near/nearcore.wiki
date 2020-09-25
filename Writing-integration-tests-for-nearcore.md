@@ -177,11 +177,13 @@ Some tests need certain nodes in the cluster to exercise behavior that is imposs
 
 It's an advanced feature, a more thorough documentation is a TODO. Most of the tests that depend on the feature flag enabled are under `{nearcore}/pytest/tests/adversarial`, refer to them for how such features can be used. Search for code in the `nearcore` codebase guarded by the "adversarial" feature flag for the example of how such features are added and exposed.
 
-## Messing up with the network
+## Interfering with the network
 
-We use [this technique](https://unix.stackexchange.com/a/195254) to write tests that need to temporarily disable network for a certain process. Currently the only tests that use this technique are under `{nearcore}/tests/stress/`, e.g. `{nearcore}/tests/stress/network_stress.py`. They expect that the current user has permissions to write to the files in the above `stackexchange` posts.
+We have a library that allows running a proxy in front of each node that would intercept all the messages between nodes, deserialize them in python and run a handler on each one. The handler can then either let the message pass (`return True`), drop it (`return False`) or replace it (`return <new message>`).
 
-More tests that interfere with the network are needed.
+This technique can be used to both interfere with the network (by dropping or replacing messages), and to inspect messages that flow through the network without interfering with it.
+
+See the tests `tests/sanity/proxy_*.py` for examples.
 
 # Contributing tests
 
