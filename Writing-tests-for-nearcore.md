@@ -41,7 +41,7 @@ For an example of a test that launches multiple nodes, see `chunks_produced_and_
 
 ## Runtime
 
-Tests for Runtime are defined in [tests/test_cases_runtime.rs](https://github.com/near/nearcore/blob/master/tests/test_cases_runtime.rs).
+Tests for Runtime are listed in [tests/test_cases_runtime.rs](https://github.com/near/nearcore/blob/master/tests/test_cases_runtime.rs).
 
 To run a test, usually a mock `RuntimeNode` is created via `create_runtime_node()`. In its constructor the `Runtime` is created in the `get_runtime_and_trie_from_genesis` function.
 
