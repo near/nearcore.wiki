@@ -41,7 +41,13 @@ For an example of a test that launches multiple nodes, see `chunks_produced_and_
 
 ## Runtime
 
+Tests for Runtime are defined in [tests/test_cases_runtime.rs](https://github.com/near/nearcore/blob/master/tests/test_cases_runtime.rs).
 
+To run a test, usually a mock `RuntimeNode` is created via `create_runtime_node()`. In its constructor the `Runtime` is created in the `get_runtime_and_trie_from_genesis` function.
+
+Inside a test an abstraction `User` is used for sending specific actions to the runtime client. The helper functions `function_call`, `deploy_contract`, etc. eventually lead to the `Runtime.apply` method call.
+
+For setting usernames during playing with transactions, use default names `alice_account`, `bob_account`, `eve_dot_alice_account`, etc.
 
 ## Network
 
